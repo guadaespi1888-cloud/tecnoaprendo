@@ -59,6 +59,9 @@ const CONFIG = {
   descuentoSegundoHermano: 10,   // en porcentaje
 
   // ---------- PRECIOS (pesos argentinos, por alumno) ----------
+  // Los precios regulares también están escritos en el HTML, para que se vean
+  // aunque el navegador no ejecute JavaScript. Si cambiás uno acá, buscá el
+  // importe anterior más abajo (Ctrl+F) y cambialo también.
   precios: {
     apoyo: [
       { modalidad: "Clase individual",                lanzamiento:  15000, regular:  18000 },
@@ -82,18 +85,24 @@ const CONFIG = {
     {
       nombre: "IA para estudiar y planificar, con criterio",
       nombreCorto: "IA",
+      dibujo: "ia",   // ilustración: "ia", "excel", "scratch" o "" (ninguna)
+      nivel: "",   // opcional, por ejemplo "Inicial". Si queda vacío, no se muestra
       descripcion: "Aprendé a pedirle bien las cosas a la inteligencia artificial, a revisar lo que responde y a usarla como ayuda, sin que piense por vos.",
       encuentros: 4, lanzamiento: 32000, regular: 40000
     },
     {
       nombre: "Excel para trabajar",
       nombreCorto: "Excel",
+      dibujo: "excel",   // ilustración: "ia", "excel", "scratch" o "" (ninguna)
+      nivel: "",   // opcional, por ejemplo "Inicial". Si queda vacío, no se muestra
       descripcion: "Planillas ordenadas, fórmulas y tablas para resolver tareas reales de trabajo.",
       encuentros: 6, lanzamiento: 48000, regular: 60000
     },
     {
       nombre: "Mi primer videojuego en Scratch",
       nombreCorto: "Scratch",
+      dibujo: "scratch",   // ilustración: "ia", "excel", "scratch" o "" (ninguna)
+      nivel: "",   // opcional, por ejemplo "Inicial". Si queda vacío, no se muestra
       descripcion: "De la idea al juego: personajes, movimiento y reglas, programados paso a paso.",
       encuentros: 8, lanzamiento: 68000, regular: 84000
     }
@@ -197,7 +206,7 @@ svg { display: block; max-width: 100%; }
 .oscura :focus-visible, .laboratorio :focus-visible { outline-color: var(--amarillo); }
 
 .ancho { width: min(1180px, 100% - 40px); margin-inline: auto; }
-.seccion { padding-block: clamp(60px, 8vw, 108px); }
+.seccion { padding-block: clamp(52px, 8vw, 104px); }
 .blanca { background: var(--blanco); }
 .intro { margin-top: 14px; max-width: 60ch; font-size: 1.125rem; }
 .icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -224,10 +233,12 @@ svg { display: block; max-width: 100%; }
 .boton.wa:hover { background: #55C6B5; }
 
 /* ===== 3. ENCABEZADO ===== */
-.encabezado { position: sticky; top: 0; z-index: 20; background: var(--blanco); box-shadow: 0 1px 0 var(--linea); }
-.encabezado .ancho { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-.marca { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font: 700 1.25rem var(--titulos); letter-spacing: -.02em; color: var(--azul); text-decoration: none; }
-.marca svg { width: 38px; height: 38px; flex: none; }
+.encabezado { position: sticky; top: 0; z-index: 20; background: var(--blanco); transition: box-shadow .3s; }
+.encabezado.despegado { box-shadow: 0 1px 0 var(--linea), 0 8px 24px -14px rgb(23 59 87 / .35); }
+.encabezado .ancho { max-width: 1180px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.marca { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font: 700 1.375rem var(--titulos); letter-spacing: -.025em; color: var(--azul); text-decoration: none; }
+.marca svg { width: 42px; height: 42px; flex: none; transition: transform .3s var(--suave); }
+.marca:hover svg { transform: rotate(-6deg); }
 .abrir-menu { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: var(--tinte-azul); color: var(--azul); cursor: pointer; }
 .abrir-menu span, .abrir-menu span::before, .abrir-menu span::after { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .25s var(--suave), background-color .15s; }
 .abrir-menu span { position: relative; }
@@ -238,27 +249,38 @@ svg { display: block; max-width: 100%; }
 .abrir-menu[aria-expanded=true] span::before { background: var(--azul); transform: rotate(45deg); }
 .abrir-menu[aria-expanded=true] span::after { background: var(--azul); transform: rotate(-45deg); }
 .menu a:not(.boton) { color: var(--texto); text-decoration: none; font-weight: 500; }
-@media (max-width: 1199.98px) {
+@media (max-width: 1259.98px) {
   .menu { visibility: hidden; opacity: 0; transform: translateY(-8px); position: absolute; inset: 100% 0 auto; background: #fff; padding: 8px 20px 24px; box-shadow: var(--sombra-alta); transition: opacity .2s, transform .25s var(--suave), visibility .2s; max-height: calc(100dvh - 72px - var(--alto-barra)); overflow: auto; }
   .menu.abierto { visibility: visible; opacity: 1; transform: none; }
   .menu a:not(.boton) { display: flex; align-items: center; min-height: 54px; font-size: 1.125rem; border-bottom: 1px solid var(--linea); }
+  .menu a[aria-current] { color: var(--turquesa-texto); font-weight: 600; }
   .menu .boton { width: 100%; margin-top: 20px; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1260px) {
   .abrir-menu { display: none; }
-  .menu { display: flex; align-items: center; gap: 26px; }
-  .menu a:not(.boton) { font-size: 1rem; padding: 12px 0; box-shadow: inset 0 0 0 transparent; transition: color .2s, box-shadow .2s; }
-  .menu a:not(.boton):hover { color: var(--turquesa-texto); }
-  .menu a[aria-current] { color: var(--azul); font-weight: 600; box-shadow: inset 0 -3px 0 var(--turquesa); }
+  .menu { display: flex; align-items: center; gap: 4px; }
+  .menu a { white-space: nowrap; flex: none; }
+  .marca { flex: none; }
+  .menu a:not(.boton) { position: relative; font-size: 1rem; padding: 10px 11px; border-radius: 10px; transition: color .2s, background-color .2s; }
+  .menu a:not(.boton):hover { color: var(--azul); background: var(--fondo); }
+  .menu a:not(.boton)::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 3px; height: 3px; border-radius: 2px; background: var(--turquesa); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--suave); }
+  .menu a[aria-current] { color: var(--azul); font-weight: 600; }
+  .menu a[aria-current]::after { transform: none !important; }
+  .menu .boton { margin-left: 10px; }
   .menu .boton { min-height: 46px; padding: 10px 18px; font-size: 1rem; }
 }
 
 /* ===== 4. PORTADA ===== */
-.portada { padding-block: 36px 64px; background: linear-gradient(#fff, var(--fondo)); overflow: hidden; }
+.portada { position: relative; padding-block: 36px 56px; background: linear-gradient(#fff, var(--fondo)); overflow: hidden; }
+.portada .ancho { position: relative; }
+.trazos { display: none; position: absolute; right: 0; top: 0; width: 900px; max-width: none; color: #DCE6EE; }
 .portada .ancho { display: grid; gap: 44px; }
 .portada .bajada { margin-top: 20px; font-size: clamp(1.125rem, 1rem + .4vw, 1.25rem); max-width: 34em; }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.portada .quien { margin-top: 26px; max-width: 34em; }
+.portada .quien { margin-top: 26px; max-width: 32em; }
+.datos-clave { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--linea); }
+.datos-clave li { display: flex; align-items: center; gap: 9px; font-weight: 600; color: var(--azul); }
+.datos-clave .icono { color: var(--turquesa-texto); }
 
 /* El laboratorio: un robot que se programa con bloques */
 .laboratorio { position: relative; background: var(--azul); color: #E6EEF5; border-radius: 24px; padding: clamp(16px, 3vw, 26px); box-shadow: var(--sombra-alta); width: 100%; max-width: 600px; margin-inline: auto; }
@@ -296,14 +318,17 @@ svg { display: block; max-width: 100%; }
 /* ===== 5. SERVICIOS ===== */
 .tarjetas { display: grid; gap: 22px; margin-top: 36px; }
 .servicio { display: flex; flex-direction: column; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: var(--sombra), inset 0 0 0 1px var(--linea); transition: transform .35s var(--suave), box-shadow .35s; }
-.lamina { height: 168px; overflow: hidden; }
+.con-icono { display: flex; align-items: center; gap: 12px; }
+.con-icono .icono { width: 44px; height: 44px; padding: 10px; border-radius: 13px; background: var(--tinte-turquesa); color: var(--azul); transition: background-color .3s; }
+.servicio:hover .con-icono .icono { background: var(--turquesa); }
+.lamina { height: 150px; overflow: hidden; }
 .lamina svg { width: 100%; height: 100%; transition: transform .6s var(--suave); }
 .tono-turquesa { background: var(--tinte-turquesa); }
 .tono-amarillo { background: var(--tinte-amarillo); }
 .tono-azul { background: var(--tinte-azul); }
 .tono-oscuro { background: linear-gradient(160deg, var(--azul-medio), var(--azul)); }
 .servicio .cuerpo { padding: 22px 20px 24px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
-.servicio p { margin-top: 8px; }
+.servicio p { margin-top: 12px; }
 .servicio .publico { margin-top: 14px; display: flex; gap: 9px; font-weight: 600; color: var(--azul); line-height: 1.45; }
 .lista { margin-top: 14px; display: grid; gap: 8px; }
 .lista li { position: relative; padding-left: 30px; line-height: 1.5; }
@@ -316,7 +341,11 @@ svg { display: block; max-width: 100%; }
 .rasgos li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
 .rasgos .icono { width: 48px; height: 48px; padding: 12px; border-radius: 14px; background: var(--azul); color: #fff; }
 .rasgos p { margin-top: 4px; }
-.proceso { margin-top: 56px; border-radius: 24px; padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); background: linear-gradient(150deg, var(--azul-medio), var(--azul) 60%); }
+.horarios { display: grid; gap: 16px 24px; margin-top: 48px; padding: 24px 20px; background: #fff; border-radius: 20px; box-shadow: var(--sombra); }
+.horarios > .icono { width: 56px; height: 56px; padding: 14px; border-radius: 16px; background: var(--tinte-turquesa); color: var(--azul); }
+.horarios p { margin-top: 4px; }
+.horarios .destacado { font-weight: 600; color: var(--azul); font-size: 1.125rem; }
+.proceso { margin-top: 24px; border-radius: 24px; padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); background: linear-gradient(150deg, var(--azul-medio), var(--azul) 60%); }
 .proceso h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.75rem); }
 .pasos { margin-top: 28px; display: grid; }
 .pasos li { position: relative; padding: 0 0 26px 58px; }
@@ -328,14 +357,20 @@ svg { display: block; max-width: 100%; }
 .proceso .cierre { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 10px; }
 
 /* ===== 7. SOBRE MÍ ===== */
-.persona { display: grid; gap: 36px; }
+.persona { display: grid; gap: 30px; }
 .retrato { align-self: start; border-radius: 24px; overflow: hidden; background: var(--tinte-turquesa); }
 .retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-.persona h2 + p { margin-top: 18px; font-size: 1.125rem; }
-.persona .texto > p + p { margin-top: 12px; }
-.ficha { display: grid; gap: 22px 36px; margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--linea); }
-.ficha dt { font: 600 1.0625rem var(--titulos); color: var(--azul); }
-.ficha dd { margin-top: 4px; }
+.persona .rol { margin-top: 10px; font: 600 1.125rem/1.45 var(--titulos); color: var(--turquesa-texto); }
+.persona .rol + p { margin-top: 18px; }
+.persona h3 { margin-top: 28px; font-size: 1.125rem; }
+.metodo { display: flex; gap: 16px; padding: 22px 20px; border-radius: 20px; align-self: start; }
+.metodo .icono { width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: var(--turquesa); color: var(--azul-noche); }
+.persona .metodo h3 { margin: 0; }
+.persona h3 + p { margin-top: 6px; }
+.formacion { display: grid; gap: 12px; margin-top: 12px; }
+.formacion li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--fondo); font-weight: 600; line-height: 1.4; color: var(--azul); }
+.formacion .icono { width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: var(--azul); color: #fff; }
+.lista.dos { gap: 8px 24px; margin-top: 10px; }
 
 /* ===== 8. PROYECTOS ===== */
 .galeria { display: grid; gap: 18px; margin-top: 36px; }
@@ -352,26 +387,38 @@ svg { display: block; max-width: 100%; }
 .vigencia[hidden] { display: none; }
 .vigencia .icono { color: var(--azul); margin-top: 1px; }
 .planes { display: grid; gap: 22px; margin-top: 28px; }
-.plan { background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: var(--sombra), inset 0 0 0 1px var(--linea); display: flex; flex-direction: column; }
-.plan > p { margin-top: 6px; }
-.plan table { width: 100%; border-collapse: collapse; margin-block: 16px 22px; }
-.plan th, .plan td { padding: 14px 0 14px 10px; text-align: right; border-top: 1px solid var(--linea); }
-.plan th:first-child { padding-left: 0; text-align: left; font-weight: 500; line-height: 1.4; }
-.plan thead th { border: 0; padding-block: 0 8px; font-size: 1rem; font-weight: 600; line-height: 1.3; }
-.plan td { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.plan .fuerte { font: 700 1.2rem var(--titulos); color: var(--azul); }
+.plan { background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: var(--sombra); display: flex; flex-direction: column; transition: transform .35s var(--suave), box-shadow .35s; }
+.plan h3 { font-size: 1.2rem; }
+.plan > p { margin-top: 12px; }
+.plan table { width: 100%; border-collapse: collapse; margin-block: 14px 24px; }
+.plan th, .plan td { padding: 14px 0; border-top: 1px solid var(--linea); text-align: left; }
+.plan tbody th { font-weight: 500; line-height: 1.4; padding-right: 12px; }
+.plan td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.plan td b { display: block; font: 700 1.5rem/1.2 var(--titulos); letter-spacing: -.02em; color: var(--azul); }
 .plan .boton, .curso .boton { margin-top: auto; }
 .plan .lista { margin: 0 0 24px; }
-.subtitulo { margin-top: 56px; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.75rem); }
-.curso { background: var(--fondo); border-radius: 20px; padding: 24px 20px; display: flex; flex-direction: column; align-items: flex-start; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.etiquetas li { padding: 5px 12px; border-radius: 8px; background: var(--tinte-azul); color: var(--azul); font-size: 1rem; font-weight: 500; line-height: 1.45; }
+.oscura .etiquetas li { background: rgb(255 255 255 / .12); color: #fff; }
+.boton.claro { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #9DB6C9; }
+.boton.claro:hover { background: rgb(255 255 255 / .1); }
+.club { display: grid; margin-top: 36px; border-radius: 24px; overflow: hidden; background: linear-gradient(150deg, var(--azul-medio), var(--azul) 60%); }
+.club > svg { width: 100%; height: 190px; }
+.club > div { padding: 8px 20px 28px; }
+.club h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.75rem); }
+.club p { margin-top: 10px; max-width: 34em; }
+.subtitulo { margin-top: 48px; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.75rem); }
+.curso { position: relative; background: #fff; border-radius: 20px; padding: 0 20px 24px; overflow: hidden; box-shadow: var(--sombra), inset 0 0 0 1px var(--linea); display: flex; flex-direction: column; align-items: flex-start; transition: transform .35s var(--suave), box-shadow .35s; }
+.curso > svg:first-child { width: calc(100% + 40px); height: 130px; margin: 0 -20px 20px; max-width: none; flex: none; }
 .curso > p { margin-top: 8px; }
-.curso .encuentros { margin-top: 16px; font-weight: 600; color: var(--azul); }
+.curso .etiquetas { margin-top: 14px; }
+.curso .encuentros { margin-top: 18px; font-weight: 600; color: var(--azul); }
 .encuentros span { display: flex; gap: 5px; margin-bottom: 8px; }
 .encuentros i { width: 22px; height: 8px; border-radius: 4px; background: var(--turquesa); }
 .curso .curso-precio { margin-block: 14px 22px; }
 .curso-precio b { display: block; font: 700 1.9rem/1.25 var(--titulos); color: var(--azul); }
 .condiciones { margin-top: 48px; }
-.condiciones .lista { max-width: 46rem; }
+.condiciones .lista { gap: 10px 40px; }
 
 /* ===== 10. PREGUNTAS ===== */
 .consultas { display: grid; gap: 28px; }
@@ -387,8 +434,12 @@ svg { display: block; max-width: 100%; }
 
 /* ===== 11. CONTACTO ===== */
 .contacto .ancho { display: grid; gap: 40px; }
-.contacto .boton.wa { margin-top: 26px; }
-.contacto dl { margin-top: 32px; display: grid; gap: 18px; }
+.diagnostico { margin-top: 28px; padding: 24px 20px; border-radius: 20px; background: rgb(255 255 255 / .08); display: grid; gap: 18px; }
+.diagnostico .minutos { font: 600 1.25rem/1 var(--titulos); color: #fff; }
+.diagnostico .minutos b { font-size: 4rem; letter-spacing: -.05em; color: var(--amarillo); }
+.diagnostico h3 + p { margin-top: 6px; }
+.contacto dl { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.contacto dl .ancha { grid-column: 1 / -1; }
 .contacto dt { font-weight: 600; color: #fff; }
 .contacto dd a { color: #fff; display: inline-block; padding-block: 8px; }
 .formulario { background: #fff; color: var(--texto); border-radius: 24px; padding: clamp(24px, 4vw, 38px) clamp(20px, 4vw, 38px); box-shadow: var(--sombra-alta); }
@@ -397,7 +448,7 @@ svg { display: block; max-width: 100%; }
 .formulario h3 + p { margin-top: 6px; }
 .campo { margin-top: 20px; }
 .campo label { display: block; font-weight: 600; color: var(--azul); }
-.campo .ayuda { font-size: 1rem; line-height: 1.5; }
+.campo .ayuda { margin-top: 6px; font-size: 1rem; line-height: 1.5; }
 .campo :is(input, select, textarea) { width: 100%; margin-top: 6px; min-height: 52px; padding: 12px 14px; font: 400 1.0625rem/1.5 var(--textos); color: var(--texto); background-color: #fff; border: 1.5px solid var(--borde-campo); border-radius: 12px; }
 .campo select { appearance: none; padding-right: 44px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23173B57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
 .campo textarea { min-height: 128px; resize: vertical; display: block; }
@@ -405,6 +456,9 @@ svg { display: block; max-width: 100%; }
 .error { color: #B3261E; font-weight: 600; font-size: 1rem; margin-top: 6px; }
 .error:empty { display: none; }
 .formulario .boton { width: 100%; margin-top: 24px; }
+.confirmacion { display: flex; gap: 14px; margin-top: 18px; padding: 16px; border-radius: 14px; background: var(--tinte-turquesa); color: var(--texto); }
+.confirmacion .icono { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--azul); color: #fff; stroke-width: 3; }
+.confirmacion b { color: var(--azul); }
 .formulario .nota { margin-top: 14px; font-size: 1rem; line-height: 1.55; }
 
 /* ===== 12. PIE ===== */
@@ -419,7 +473,7 @@ svg { display: block; max-width: 100%; }
 /* ===== 13. BARRA DE WHATSAPP (celulares y tablets) =====
    Ocupa su propia franja: así no queda flotando sobre un precio o un botón. */
 .barra-wa { display: none; }
-@media (max-width: 1199.98px) {
+@media (max-width: 1259.98px) {
   :root { --alto-barra: 72px; }
   .barra-wa { display: block; position: fixed; z-index: 15; inset: auto 0 0; background: #fff; box-shadow: 0 -1px 0 var(--linea); padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); }
   .barra-wa .boton { display: flex; max-width: 520px; margin-inline: auto; }
@@ -429,25 +483,29 @@ svg { display: block; max-width: 100%; }
 
 /* ===== 14. PANTALLAS ===== */
 @media (max-width: 519.98px) {
-  .acciones .boton, .servicio .boton, .plan .boton, .curso .boton, .proceso .boton, .contacto .boton { width: 100%; }
+  .acciones .boton, .servicio .boton, .plan .boton, .curso .boton, .proceso .boton, .horarios .boton, .contacto .boton { width: 100%; }
   /* En el celular las tarjetas de proyectos se recorren con el dedo */
-  .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 24px; scroll-padding-inline: 20px; }
-  .galeria figure { flex: 0 0 84%; scroll-snap-align: start; }
+  .galeria, #lista-cursos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 24px; scroll-padding-inline: 20px; }
+  .galeria figure, .curso { flex: 0 0 86%; scroll-snap-align: start; }
+  .lamina { height: 128px; }
+  .rasgos { gap: 18px; }
 }
 @media (max-width: 399.98px) {
-  .servicio .boton .icono { display: none; }
+  .servicio .boton .icono, .diagnostico .boton .icono { display: none; }
   .controles button:not(.corre) { flex-direction: column; gap: 3px; min-height: 60px; }
   .controles .icono { order: -1; }
-  .plan thead th:first-child { color: transparent; width: 32%; }
 }
 @media (max-width: 345px) {
-  .plan { padding-inline: 14px; }
-  .plan th, .plan td { padding-left: 6px; }
+  .plan { padding-inline: 16px; }
 }
 @media (min-width: 520px) { .galeria { grid-template-columns: 1fr 1fr; } .galeria figure:first-child { grid-column: 1 / -1; } .galeria figure:first-child .escena { aspect-ratio: 5 / 2; } }
 @media (min-width: 640px) {
-  .rasgos, .ficha { grid-template-columns: 1fr 1fr; }
-  .plan, .curso { padding: 28px; }
+  .rasgos, .lista.dos { grid-template-columns: 1fr 1fr; }
+  .horarios { grid-template-columns: auto 1fr; padding: 28px; }
+  .horarios .boton { grid-column: 2; justify-self: start; }
+  .plan { padding: 28px; }
+  .curso { padding: 0 26px 28px; }
+  .curso > svg:first-child { width: calc(100% + 52px); margin-inline: -26px; }
 }
 @media (min-width: 760px) {
   .tarjetas { grid-template-columns: 1fr 1fr; }
@@ -456,13 +514,17 @@ svg { display: block; max-width: 100%; }
   .planes.tres { grid-template-columns: 1fr; }
   .plan.entero { grid-column: 1 / -1; }
 }
+@media (min-width: 680px) {
+  .persona { grid-template-rows: auto 1fr; }
+  .persona .texto { grid-column: 2; grid-row: 1 / 3; }
+}
 @media (min-width: 680px) and (max-width: 899.98px) {
-  .persona { grid-template-columns: .8fr 1.2fr; }
-  .ficha { grid-template-columns: 1fr; }
+  .persona { grid-template-columns: .8fr 1.2fr; gap: 24px 36px; }
+  .metodo { flex-direction: column; }
 }
 @media (min-width: 900px) {
   .planes.tres { grid-template-columns: repeat(3, 1fr); }
-  .persona { grid-template-columns: .82fr 1.18fr; gap: 64px; align-items: center; }
+  .persona { grid-template-columns: .82fr 1.18fr; gap: 24px 64px; align-items: start; }
   .contacto .ancho { grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: start; }
   .consultas { grid-template-columns: .7fr 1.3fr; gap: 64px; }
   .consultas > div:first-child { position: sticky; top: 112px; align-self: start; }
@@ -476,20 +538,28 @@ svg { display: block; max-width: 100%; }
   .pasos li::before { left: 48px; right: -16px; top: 19px; bottom: auto; width: auto; height: 2px; }
   .pasos h4 { padding-top: 0; }
   .proceso .cierre { margin-top: 28px; }
+  .condiciones .lista { grid-template-columns: 1fr 1fr; }
+  .horarios { grid-template-columns: auto 1fr auto; align-items: center; padding: 28px 32px; }
+  .horarios .boton { grid-column: auto; }
+  .club { grid-template-columns: 1fr 1.25fr; align-items: center; }
+  .club > svg { height: 100%; min-height: 320px; }
+  .club > div { padding: 40px 48px 40px 24px; }
   .pie .ancho { grid-template-columns: auto 1fr; align-items: center; }
   .pie nav { justify-content: flex-end; }
 }
 @media (min-width: 1000px) {
   .portada { padding-block: 60px 88px; }
+  .trazos { display: block; }
   .portada .ancho { grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .diagnostico { padding: 28px; }
   .plan.entero { grid-column: auto; }
   .planes.precios { grid-template-columns: repeat(3, 1fr); }
-  .planes.precios .plan { padding: 26px 22px; }
 }
 
 /* ===== 15. MOVIMIENTO: solo si la persona no pidió reducirlo ===== */
 @media (hover: hover) {
-  .servicio:hover, .galeria figure:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+  .servicio:hover, .curso:hover, .plan:hover, .galeria figure:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
   .servicio:hover .lamina svg, .galeria figure:hover .escena :is(svg, img) { transform: scale(1.04); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -527,6 +597,18 @@ svg { display: block; max-width: 100%; }
   <symbol id="i-practica" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.500 5l-3 14"/></symbol>
   <symbol id="i-progreso" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-3M11 16V9M16 16v-5M5 8l5-4 5 3 5-4"/></symbol>
   <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24"><path d="M12 6c-2-1.700-5-2.200-9-2v14c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2V4c-4-.2-7 .3-9 2ZM12 6v14"/></symbol>
+  <symbol id="i-planilla" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM3 9.500h18M3 15h18M9.500 9.500V20"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3ZM12 8V4M9 13v1.500M15 13v1.500M1.500 13v3M22.500 13v3"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="m11 4 2 5.500 5.500 2-5.500 2-2 5.500-2-5.500-5.500-2 5.500-2ZM19 3v4M17 5h4"/></symbol>
+  <symbol id="i-birrete" viewBox="0 0 24 24"><path d="m12 4 10 5-10 5L2 9ZM6 11.500V16c1.500 1.600 3.600 2.400 6 2.400s4.500-.8 6-2.400v-4.500M22 9v5.500"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+  <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.700 3.500 5.500"/></symbol>
+  <symbol id="i-listo" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <!-- Dibujos de los cursos cortos -->
+  <symbol id="d-ia" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice"><path d="M0 0h360v130H0z" fill="#255273"/><circle cx="300" cy="120" r="80" fill="#2F6084"/><rect x="70" y="22" width="130" height="38" rx="13" fill="#fff"/><path d="M88 41h74" stroke="#9FB4C6" stroke-width="7" stroke-linecap="round"/><rect x="128" y="72" width="164" height="76" rx="13" fill="#39B8A5"/><path d="m152 84 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#fff"/><path d="M182 94h88M182 112h62" stroke="#D3F1EB" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="d-excel" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice"><path d="M0 0h360v130H0z" fill="#DCF2EE"/><circle cx="60" cy="20" r="76" fill="#C6E9E3"/><rect x="84" y="24" width="192" height="130" rx="12" fill="#fff"/><path d="M84 36a12 12 0 0 1 12-12h168a12 12 0 0 1 12 12v12H84Z" fill="#1F8574"/><path d="M84 72h192M84 96h192M84 120h192M148 48v90M212 48v90" stroke="#D6E0E9" stroke-width="2"/><path d="M98 60h30M98 84h34M98 108h24M162 60h28M162 84h34M162 108h28M226 60h34M226 84h26" stroke="#9FB4C6" stroke-width="6" stroke-linecap="round"/><rect x="212" y="96" width="64" height="24" fill="#FCEEDB" stroke="#173B57" stroke-width="3"/><path d="M226 108h32" stroke="#173B57" stroke-width="6" stroke-linecap="round"/></symbol>
+  <symbol id="d-scratch" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice"><path d="M0 0h360v130H0z" fill="#CBE3F0"/><circle cx="284" cy="34" r="15" fill="#F2B66D"/><path d="M0 92c50-44 100-36 150-10s120 26 210-24v72H0Z" fill="#8CCFC4"/><path d="M0 110h360v20H0z" fill="#1F8574"/><rect x="146" y="68" width="66" height="13" rx="6" fill="#173B57"/><g fill="#F2B66D" stroke="#C98938" stroke-width="3"><circle cx="164" cy="50" r="8"/><circle cx="194" cy="50" r="8"/></g><rect x="78" y="66" width="38" height="33" rx="10" fill="#39B8A5"/><rect x="86" y="74" width="26" height="13" rx="6" fill="#102C42"/><circle cx="93" cy="80.500" r="3" fill="#fff"/><circle cx="105" cy="80.500" r="3" fill="#fff"/><path d="M88 98v12M106 98v12" stroke="#173B57" stroke-width="7" stroke-linecap="round"/><path d="M250 110V84h30v26" fill="#fff"/><path d="M265 84V58l22 9-22 9" fill="#E08D35" stroke="#173B57" stroke-width="3.500" stroke-linejoin="round"/></symbol>
   <!-- Robot visto desde arriba, mirando a la derecha -->
   <symbol id="rover" viewBox="-50 -50 100 100">
     <g fill="#0B2030"><rect x="-29" y="-37" width="24" height="14" rx="5"/><rect x="7" y="-37" width="24" height="14" rx="5"/><rect x="-29" y="23" width="24" height="14" rx="5"/><rect x="7" y="23" width="24" height="14" rx="5"/></g>
@@ -548,7 +630,7 @@ svg { display: block; max-width: 100%; }
       <a href="#precios">Precios</a>
       <a href="#preguntas">Preguntas frecuentes</a>
       <a href="#contacto">Contacto</a>
-      <a class="boton principal" data-wa="general">Consultar por clases</a>
+      <a class="boton" data-wa="general" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20tus%20clases." target="_blank" rel="noopener">Consultar por clases</a>
     </nav>
   </div>
 </header>
@@ -557,15 +639,21 @@ svg { display: block; max-width: 100%; }
 
   <!-- ========== PORTADA ========== -->
   <section class="portada" id="inicio">
+    <svg class="trazos" viewBox="0 0 900 640" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M900 60H640l-50 50H400M900 130H720l-60 60v110l-60 60H380M900 520H780l-70 70H420M900 580H820l-40 40M520 0v60l40 40v90"/><g fill="#fff"><circle cx="394" cy="110" r="6"/><circle cx="374" cy="360" r="6"/><circle cx="414" cy="590" r="6"/><circle cx="560" cy="196" r="6"/></g></svg>
     <div class="ancho">
       <div>
         <h1>Aprender tecnología puede ser mucho más&nbsp;fácil.</h1>
         <p class="bajada">Clases personalizadas para aprender, crear y desarrollar nuevas habilidades. Tecnología, informática y robótica al alcance de todos.</p>
         <div class="acciones">
           <a class="boton principal" href="#servicios">Conocer las clases</a>
-          <a class="boton borde" data-wa="disponibilidad">Consultar disponibilidad</a>
+          <a class="boton borde" data-wa="disponibilidad" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20qu%C3%A9%20d%C3%ADas%20y%20horarios%20ten%C3%A9s%20disponibles%20para%20tomar%20clases%20de%20___." target="_blank" rel="noopener">Consultar disponibilidad</a>
         </div>
-        <p class="quien">Soy Guadalupe, docente y técnica en informática. Doy clases online, en vivo, para chicos de primaria, estudiantes de secundaria y adultos de toda Argentina.</p>
+        <p class="quien">Soy Guadalupe, docente y técnica en informática. Acompaño a chicos de primaria, estudiantes de secundaria y adultos.</p>
+        <ul class="datos-clave">
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pantalla"/></svg>Online y en vivo</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-reloj"/></svg>Diagnóstico gratis de 20 minutos</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-grupo"/></svg>Para toda Argentina</li>
+        </ul>
       </div>
 
       <!-- Robot que se programa con bloques (lo maneja el JavaScript) -->
@@ -618,7 +706,7 @@ svg { display: block; max-width: 100%; }
             </svg>
           </div>
           <div class="cuerpo">
-            <h3>Apoyo escolar</h3>
+            <h3 class="con-icono"><svg class="icono" aria-hidden="true"><use href="#i-libro"/></svg>Apoyo escolar</h3>
             <p>Clases personalizadas para repasar, practicar y resolver las tareas con acompañamiento.</p>
             <p class="publico"><svg class="icono" aria-hidden="true"><use href="#i-persona"/></svg><span>Estudiantes de primaria y secundaria</span></p>
             <ul class="lista">
@@ -626,7 +714,7 @@ svg { display: block; max-width: 100%; }
               <li>En primaria, individual o en grupos de 2 o 3.</li>
               <li>Cada cuatro clases, un informe breve para la familia.</li>
             </ul>
-            <a class="boton" data-wa="apoyo"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar por apoyo escolar</a>
+            <a class="boton" data-wa="apoyo" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20apoyo%20escolar%20para%20mi%20hijo%2Fa.%20Est%C3%A1%20en%20___%20grado." target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar por apoyo escolar</a>
           </div>
         </article>
 
@@ -645,7 +733,7 @@ svg { display: block; max-width: 100%; }
             </svg>
           </div>
           <div class="cuerpo">
-            <h3>Informática</h3>
+            <h3 class="con-icono"><svg class="icono" aria-hidden="true"><use href="#i-planilla"/></svg>Informática</h3>
             <p>Word, Excel, PowerPoint, Canva y herramientas digitales, trabajando con tus propios archivos y consignas.</p>
             <p class="publico"><svg class="icono" aria-hidden="true"><use href="#i-persona"/></svg><span>Estudiantes de secundaria y adultos</span></p>
             <ul class="lista">
@@ -653,7 +741,7 @@ svg { display: block; max-width: 100%; }
               <li>Ayuda para entender y resolver trabajos prácticos.</li>
               <li>Clases individuales de 60 minutos.</li>
             </ul>
-            <a class="boton" data-wa="informatica"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar por Informática</a>
+            <a class="boton" data-wa="informatica" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20clases%20de%20Inform%C3%A1tica.%20Me%20interesa%20trabajar%20sobre%20___." target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar por Informática</a>
           </div>
         </article>
 
@@ -672,7 +760,7 @@ svg { display: block; max-width: 100%; }
             </svg>
           </div>
           <div class="cuerpo">
-            <h3>Robótica y programación</h3>
+            <h3 class="con-icono"><svg class="icono" aria-hidden="true"><use href="#i-robot"/></svg>Robótica y programación</h3>
             <p>Pensamiento computacional, Scratch, Arduino y proyectos tecnológicos para aprender creando.</p>
             <p class="publico"><svg class="icono" aria-hidden="true"><use href="#i-persona"/></svg><span>Club de 8 a 12 años y programación para secundaria</span></p>
             <ul class="lista">
@@ -680,7 +768,7 @@ svg { display: block; max-width: 100%; }
               <li>Grupos de 3 a 6, sin comprar kits.</li>
               <li>Se necesita una computadora.</li>
             </ul>
-            <a class="boton" data-wa="robotica"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar por robótica</a>
+            <a class="boton" data-wa="robotica" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20clases%20de%20rob%C3%B3tica%20y%20programaci%C3%B3n.%20Me%20interesa%20aprender%20___." target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar por robótica</a>
           </div>
         </article>
 
@@ -696,7 +784,7 @@ svg { display: block; max-width: 100%; }
             </svg>
           </div>
           <div class="cuerpo">
-            <h3>Tecnología para adultos</h3>
+            <h3 class="con-icono"><svg class="icono" aria-hidden="true"><use href="#i-chispa"/></svg>Tecnología para adultos</h3>
             <p>Alfabetización digital, herramientas de productividad e inteligencia artificial, explicadas con calma.</p>
             <p class="publico"><svg class="icono" aria-hidden="true"><use href="#i-persona"/></svg><span>Adultos que quieren usar la tecnología con más confianza</span></p>
             <ul class="lista">
@@ -704,7 +792,7 @@ svg { display: block; max-width: 100%; }
               <li>Clases individuales o cursos cortos en grupo.</li>
               <li>Horarios que coordinamos juntos.</li>
             </ul>
-            <a class="boton" data-wa="adultos"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar clases para adultos</a>
+            <a class="boton" data-wa="adultos" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20clases%20de%20tecnolog%C3%ADa%20para%20adultos.%20Me%20interesa%20aprender%20___." target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar para adultos</a>
           </div>
         </article>
       </div>
@@ -721,8 +809,18 @@ svg { display: block; max-width: 100%; }
         <li><svg class="icono" aria-hidden="true"><use href="#i-material"/></svg><div><h3>Materiales digitales</h3><p>Recursos preparados según lo que estás aprendiendo.</p></div></li>
         <li><svg class="icono" aria-hidden="true"><use href="#i-practica"/></svg><div><h3>Actividades prácticas</h3><p>Cada clase termina con algo concreto hecho por el alumno.</p></div></li>
         <li><svg class="icono" aria-hidden="true"><use href="#i-progreso"/></svg><div><h3>Seguimiento</h3><p>Vemos los avances y qué falta trabajar.</p></div></li>
-        <li><svg class="icono" aria-hidden="true"><use href="#i-agenda"/></svg><div><h3>Horarios coordinados</h3><p data-dato="horarios"></p></div></li>
+        <li><svg class="icono" aria-hidden="true"><use href="#i-agenda"/></svg><div><h3>Horarios coordinados</h3><p>Los acordamos juntos antes de empezar.</p></div></li>
       </ul>
+
+      <div class="horarios" id="horarios" data-aparece>
+        <svg class="icono" aria-hidden="true"><use href="#i-agenda"/></svg>
+        <div>
+          <h3>Días y horarios</h3>
+          <p class="destacado" data-dato="horarios">Horarios flexibles: me adapto a tu disponibilidad.</p>
+          <p>Contame qué días y en qué momento te queda cómodo, y lo acordamos por WhatsApp antes de empezar.</p>
+        </div>
+        <a class="boton wa" data-wa="disponibilidad" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20qu%C3%A9%20d%C3%ADas%20y%20horarios%20ten%C3%A9s%20disponibles%20para%20tomar%20clases%20de%20___." target="_blank" rel="noopener">Consultar disponibilidad</a>
+      </div>
 
       <div class="proceso oscura" id="como-funciona">
         <h3>De la primera consulta a tu primera clase</h3>
@@ -733,7 +831,7 @@ svg { display: block; max-width: 100%; }
           <li><b aria-hidden="true">4</b><h4>Inicio de las clases</h4><p>Nos encontramos en vivo por Google Meet.</p></li>
           <li><b aria-hidden="true">5</b><h4>Seguimiento del progreso</h4><p>En apoyo escolar, con un informe cada cuatro clases.</p></li>
         </ol>
-        <div class="cierre"><a class="boton principal" data-wa="diagnostico">Pedir diagnóstico gratis</a></div>
+        <div class="cierre"><a class="boton principal" data-wa="diagnostico" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20de%2020%20minutos." target="_blank" rel="noopener">Pedir diagnóstico gratis</a></div>
       </div>
     </div>
   </section>
@@ -761,14 +859,21 @@ svg { display: block; max-width: 100%; }
       </div>
       <div class="texto">
         <h2>¡Hola! Soy Guadalupe</h2>
-        <p>Soy docente y Técnica en Informática Profesional y Personal.</p>
+        <p class="rol">Docente y Técnica en Informática Profesional y Personal</p>
         <p>Me apasiona la educación y la tecnología. Mi objetivo es ayudar a cada estudiante a desarrollar sus habilidades digitales mediante experiencias de aprendizaje prácticas, creativas y adaptadas a sus necesidades.</p>
-        <dl class="ficha">
-          <div><dt>Formación</dt><dd>Docente de primaria y secundaria. Técnica en Informática Profesional y Personal.</dd></div>
-          <div><dt>Experiencia</dt><dd>Apoyo escolar, robótica educativa, programación e informática.</dd></div>
-          <div><dt>Especialización</dt><dd>Informática, robótica educativa y diseño de materiales educativos.</dd></div>
-          <div><dt>Cómo enseño</dt><dd>Con proyectos y práctica. Parto de un diagnóstico y avanzamos paso a paso.</dd></div>
-        </dl>
+        <h3>Formación</h3>
+        <ul class="formacion">
+          <li><svg class="icono" aria-hidden="true"><use href="#i-birrete"/></svg><span>Docente de primaria y secundaria</span></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pantalla"/></svg><span>Técnica en Informática Profesional y Personal</span></li>
+        </ul>
+        <h3>Experiencia</h3>
+        <ul class="lista dos">
+          <li>Apoyo escolar</li><li>Robótica educativa</li><li>Programación</li><li>Informática</li><li>Diseño de materiales educativos</li>
+        </ul>
+      </div>
+      <div class="metodo oscura">
+        <svg class="icono" aria-hidden="true"><use href="#i-practica"/></svg>
+        <div><h3>Cómo enseño</h3><p>Con proyectos y práctica. Parto de un diagnóstico y avanzamos paso a paso.</p></div>
       </div>
     </div>
   </section>
@@ -838,50 +943,68 @@ svg { display: block; max-width: 100%; }
     </div>
   </section>
 
+  <!-- ========== CURSOS Y ROBÓTICA ========== -->
+  <section class="seccion blanca" id="cursos">
+    <div class="ancho">
+      <h2>Cursos y robótica</h2>
+      <p class="intro">Propuestas en grupo, online y en vivo, con encuentros de 55 minutos.</p>
+      <article class="club oscura" data-aparece>
+        <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#4A7596" stroke-width="3" stroke-linecap="round"><path d="M-10 60h90l30 30M-10 246h70l26-26M430 40h-70l-30 30M430 262h-96"/><circle cx="114" cy="95" r="6"/><circle cx="90" cy="216" r="6"/><circle cx="326" cy="74" r="6"/></g>
+          <ellipse cx="216" cy="164" rx="112" ry="88" fill="#102C42" opacity=".5"/><use href="#rover" x="92" y="28" width="248" height="248"/><circle class="led" cx="183.800" cy="152" r="17" fill="#F2B66D"/>
+        </svg>
+        <div>
+          <h3>Club de Scratch y Robótica Virtual</h3>
+          <p>Cada mes, un proyecto para mostrar: un videojuego, una animación o un circuito simulado.</p>
+          <ul class="etiquetas"><li>8 a 12 años</li><li>Grupos de 3 a 6</li><li>Online</li><li>Sin comprar kits</li></ul>
+          <div class="acciones"><a class="boton wa" data-wa="club" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20informaci%C3%B3n%20sobre%20el%20Club%20de%20Scratch%20y%20Rob%C3%B3tica.%20El%20alumno%20tiene%20___%20a%C3%B1os." target="_blank" rel="noopener">Consultar por el Club</a><a class="boton claro" href="#precios">Ver precio</a></div>
+        </div>
+      </article>
+      <h3 class="subtitulo">Cursos cortos</h3>
+      <div class="planes tres" id="lista-cursos" tabindex="0" role="group" aria-label="Cursos cortos"><article class="curso"><svg aria-hidden="true"><use href="#d-ia"></use></svg><h3>IA para estudiar y planificar, con criterio</h3><p>Aprendé a pedirle bien las cosas a la inteligencia artificial, a revisar lo que responde y a usarla como ayuda, sin que piense por vos.</p><ul class="etiquetas"><li>Online</li><li>En grupo</li></ul><p class="encuentros"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>4 encuentros</p><p class="curso-precio"><b>$40.000</b>por alumno</p><a class="boton" target="_blank" rel="noopener" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20IA%20para%20estudiar%20y%20planificar%2C%20con%20criterio."><svg class="icono" aria-hidden="true"><use href="#i-mensaje"></use></svg>Consultar<span class="solo-lector"> por el curso IA para estudiar y planificar, con criterio</span></a></article><article class="curso"><svg aria-hidden="true"><use href="#d-excel"></use></svg><h3>Excel para trabajar</h3><p>Planillas ordenadas, fórmulas y tablas para resolver tareas reales de trabajo.</p><ul class="etiquetas"><li>Online</li><li>En grupo</li></ul><p class="encuentros"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>6 encuentros</p><p class="curso-precio"><b>$60.000</b>por alumno</p><a class="boton" target="_blank" rel="noopener" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20Excel%20para%20trabajar."><svg class="icono" aria-hidden="true"><use href="#i-mensaje"></use></svg>Consultar<span class="solo-lector"> por el curso Excel para trabajar</span></a></article><article class="curso"><svg aria-hidden="true"><use href="#d-scratch"></use></svg><h3>Mi primer videojuego en Scratch</h3><p>De la idea al juego: personajes, movimiento y reglas, programados paso a paso.</p><ul class="etiquetas"><li>Online</li><li>En grupo</li></ul><p class="encuentros"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>8 encuentros</p><p class="curso-precio"><b>$84.000</b>por alumno</p><a class="boton" target="_blank" rel="noopener" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20Mi%20primer%20videojuego%20en%20Scratch."><svg class="icono" aria-hidden="true"><use href="#i-mensaje"></use></svg>Consultar<span class="solo-lector"> por el curso Mi primer videojuego en Scratch</span></a></article></div>
+    </div>
+  </section>
+
   <!-- ========== PRECIOS (los completa el JavaScript desde CONFIG) ========== -->
-  <section class="seccion blanca" id="precios">
+  <section class="seccion" id="precios">
     <div class="ancho">
       <h2>Precios y planes</h2>
       <p class="intro">En pesos argentinos, por alumno.</p>
       <div class="vigencia" id="vigencia" hidden><svg class="icono" aria-hidden="true"><use href="#i-agenda"/></svg><p id="vigencia-texto"></p></div>
-      <noscript><p class="vigencia">Para ver los precios y usar los botones de WhatsApp, activá JavaScript en tu navegador.</p></noscript>
       <div class="planes precios">
-        <article class="plan"><h3>Apoyo escolar primario</h3><p>Individual o en grupo de 2 o 3.</p><div data-tabla="apoyo"></div><a class="boton" data-wa="apoyo">Consultar por apoyo escolar</a></article>
-        <article class="plan"><h3>Informática</h3><p>Para secundaria y adultos.</p><div data-tabla="informatica"></div><a class="boton" data-wa="informatica">Consultar por Informática</a></article>
-        <article class="plan entero"><h3>Club de Scratch y Robótica</h3><p>De 8 a 12 años, en grupos de 3 a 6.</p><div data-tabla="club"></div><ul class="lista"><li>Encuentros de 55 minutos.</li><li>Un proyecto para mostrar cada mes.</li><li>No hace falta comprar kits.</li></ul><a class="boton" data-wa="club">Consultar por el Club</a></article>
+        <article class="plan"><h3 class="con-icono"><svg class="icono" aria-hidden="true"><use href="#i-libro"/></svg>Apoyo escolar primario</h3><p>Individual o en grupo de 2 o 3.</p><div data-tabla="apoyo"><table><thead class="solo-lector"><tr><th scope="col">Modalidad</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row">Clase individual</th><td><b>$18.000</b></td></tr><tr><th scope="row">4 clases al mes</th><td><b>$68.000</b></td></tr><tr><th scope="row">8 clases al mes</th><td><b>$128.000</b></td></tr><tr><th scope="row">Grupo de 2 o 3, 4 clases al mes</th><td><b>$44.000</b></td></tr></tbody></table></div><a class="boton" data-wa="apoyo" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20apoyo%20escolar%20para%20mi%20hijo%2Fa.%20Est%C3%A1%20en%20___%20grado." target="_blank" rel="noopener">Consultar por apoyo escolar</a></article>
+        <article class="plan"><h3 class="con-icono"><svg class="icono" aria-hidden="true"><use href="#i-planilla"/></svg>Informática</h3><p>Para secundaria y adultos.</p><div data-tabla="informatica"><table><thead class="solo-lector"><tr><th scope="col">Modalidad</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row">Clase individual</th><td><b>$20.000</b></td></tr><tr><th scope="row">4 clases al mes</th><td><b>$76.000</b></td></tr><tr><th scope="row">8 clases al mes</th><td><b>$144.000</b></td></tr></tbody></table></div><a class="boton" data-wa="informatica" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20clases%20de%20Inform%C3%A1tica.%20Me%20interesa%20trabajar%20sobre%20___." target="_blank" rel="noopener">Consultar por Informática</a></article>
+        <article class="plan entero"><h3 class="con-icono"><svg class="icono" aria-hidden="true"><use href="#i-robot"/></svg>Club de Scratch y Robótica</h3><p>De 8 a 12 años, en grupos de 3 a 6.</p><div data-tabla="club"><table><thead class="solo-lector"><tr><th scope="col">Modalidad</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row">4 encuentros al mes</th><td><b>$45.000</b></td></tr></tbody></table></div><ul class="lista"><li>Encuentros de 55 minutos.</li><li>Un proyecto para mostrar cada mes.</li><li>No hace falta comprar kits.</li></ul><a class="boton" data-wa="club" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20informaci%C3%B3n%20sobre%20el%20Club%20de%20Scratch%20y%20Rob%C3%B3tica.%20El%20alumno%20tiene%20___%20a%C3%B1os." target="_blank" rel="noopener">Consultar por el Club</a></article>
       </div>
-
-      <h3 class="subtitulo" id="cursos">Cursos cortos en grupo</h3>
-      <div class="planes tres" id="lista-cursos"></div>
 
       <div class="condiciones">
         <h3>Para tener en cuenta</h3>
-        <ul class="lista" id="condiciones"></ul>
+        <ul class="lista" id="condiciones"><li>Los precios son por alumno.</li><li>Las clases individuales duran 60 minutos y las grupales, 55 minutos.</li><li>El segundo hermano tiene un 10 % de descuento, no acumulable con otras promociones.</li><li>Para apoyo escolar de secundaria, consultame el valor.</li></ul>
       </div>
     </div>
   </section>
 
   <!-- ========== PREGUNTAS FRECUENTES ========== -->
-  <section class="seccion" id="preguntas">
+  <section class="seccion blanca" id="preguntas">
     <div class="ancho consultas">
       <div>
         <h2>Preguntas frecuentes</h2>
-        <p class="intro">¿Te quedó otra duda? <a data-wa="general">Escribime por WhatsApp</a>.</p>
+        <p class="intro">¿Te quedó otra duda? <a data-wa="general" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20tus%20clases." target="_blank" rel="noopener">Escribime por WhatsApp</a>.</p>
       </div>
       <div class="preguntas" id="lista-preguntas">
         <h3>Antes de empezar</h3>
-        <details open><summary>¿Las clases son completamente online?</summary><p>Sí. Son en vivo, por Google Meet, para estudiantes de toda Argentina.</p></details>
-        <details><summary>¿Qué edades pueden participar?</summary><p>Hay clases para primaria, secundaria y adultos. El Club de Scratch y Robótica es para chicos de 8 a 12 años.</p></details>
-        <details><summary>¿Necesito conocimientos previos?</summary><p>No. En el diagnóstico inicial vemos qué sabés y armamos el plan desde ahí.</p></details>
-        <details><summary>¿Qué herramientas necesito?</summary><p>Una computadora o dispositivo adecuado, conexión a internet y los materiales que te indique según la actividad. Para el Club hace falta una computadora.</p></details>
-        <details><summary>¿Tiene que haber un adulto en casa si el alumno es menor?</summary><p>Sí. Debe haber un adulto responsable en el hogar durante la clase.</p></details>
+        <details open><summary>¿Las clases son completamente online?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Sí. Son en vivo, por Google Meet, para estudiantes de toda Argentina.</p></details>
+        <details><summary>¿Qué edades pueden participar?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Hay clases para primaria, secundaria y adultos. El Club de Scratch y Robótica es para chicos de 8 a 12 años.</p></details>
+        <details><summary>¿Necesito conocimientos previos?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>No. En el diagnóstico inicial vemos qué sabés y armamos el plan desde ahí.</p></details>
+        <details><summary>¿Qué herramientas necesito?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Una computadora o dispositivo adecuado, conexión a internet y los materiales que te indique según la actividad. Para el Club hace falta una computadora.</p></details>
+        <details><summary>¿Tiene que haber un adulto en casa si el alumno es menor?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Sí. Debe haber un adulto responsable en el hogar durante la clase.</p></details>
         <h3>Organización y pagos</h3>
-        <details><summary>¿Cómo se coordinan los horarios?</summary><p>Los acordamos por WhatsApp antes de empezar. <span data-dato="horarios"></span></p></details>
-        <details><summary>¿Cuánto duran los encuentros?</summary><p>Las clases individuales duran 60 minutos y las grupales, 55 minutos.</p></details>
-        <details><summary>¿Cómo puedo consultar los precios?</summary><p>Están en la sección <a href="#precios">Precios y planes</a>. Si no encontrás lo que buscás, escribime y te paso el valor.</p></details>
-        <details><summary>¿Cómo se realiza el pago?</summary><p>Se abona por adelantado, mediante transferencia o link de pago.</p></details>
-        <details><summary>¿Qué pasa si no puedo asistir?</summary><p>Podés reprogramar una clase por mes, avisando con al menos 24 horas de anticipación.</p></details>
-        <details><summary>¿Las clases se graban?</summary><p>No, las clases no se graban, salvo autorización escrita.</p></details>
+        <details><summary>¿Cómo se coordinan los horarios?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Los acordamos por WhatsApp antes de empezar. <span data-dato="horarios">Horarios flexibles: me adapto a tu disponibilidad.</span></p></details>
+        <details><summary>¿Cuánto duran los encuentros?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Las clases individuales duran 60 minutos y las grupales, 55 minutos.</p></details>
+        <details><summary>¿Cómo puedo consultar los precios?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Están en la sección <a href="#precios">Precios y planes</a>. Si no encontrás lo que buscás, escribime y te paso el valor.</p></details>
+        <details><summary>¿Cómo se realiza el pago?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Se abona por adelantado, mediante transferencia o link de pago.</p></details>
+        <details><summary>¿Qué pasa si no puedo asistir?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>Podés reprogramar una clase por mes, avisando con al menos 24 horas de anticipación.</p></details>
+        <details><summary>¿Las clases se graban?<svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></summary><p>No, las clases no se graban, salvo autorización escrita.</p></details>
       </div>
     </div>
   </section>
@@ -891,12 +1014,18 @@ svg { display: block; max-width: 100%; }
     <div class="ancho">
       <div>
         <h2>Contame qué querés aprender</h2>
-        <p class="intro">El primer paso es un diagnóstico de 20 minutos, sin costo. Después decidís con tranquilidad.</p>
-        <a class="boton wa" data-wa="diagnostico"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Pedir mi diagnóstico gratis</a>
+        <div class="diagnostico">
+          <p class="minutos"><b>20</b> minutos</p>
+          <div>
+            <h3>Diagnóstico inicial gratis</h3>
+            <p>Vemos qué necesitás y por dónde conviene empezar. No tiene costo y después decidís con tranquilidad.</p>
+          </div>
+          <a class="boton principal" data-wa="diagnostico" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20de%2020%20minutos." target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Pedir mi diagnóstico gratis</a>
+        </div>
         <dl>
-          <div><dt>WhatsApp</dt><dd><a data-wa="general"><span data-dato="telefono"></span></a></dd></div>
-          <div><dt>Instagram</dt><dd><a data-instagram><span data-dato="arroba"></span></a></dd></div>
-          <div><dt>Días y horarios</dt><dd data-dato="horarios"></dd></div>
+          <div><dt>WhatsApp</dt><dd><a data-wa="general" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20consultar%20por%20tus%20clases." target="_blank" rel="noopener"><span data-dato="telefono">11 7365-0650</span></a></dd></div>
+          <div><dt>Instagram</dt><dd><a data-instagram href="https://www.instagram.com/TecnoAprendo/" target="_blank" rel="noopener"><span data-dato="arroba">@TecnoAprendo</span></a></dd></div>
+          <div class="ancha"><dt>Días y horarios</dt><dd data-dato="horarios">Horarios flexibles: me adapto a tu disponibilidad.</dd></div>
         </dl>
       </div>
 
@@ -904,11 +1033,12 @@ svg { display: block; max-width: 100%; }
       <form class="formulario" id="formulario" novalidate>
         <h3>Prepará tu consulta</h3>
         <p>Completá estos datos y se abre WhatsApp con el mensaje escrito.</p>
+        <div class="campos">
         <div class="campo">
           <label for="f-nombre">Tu nombre</label>
-          <p class="ayuda" id="a-nombre">Si la clase es para un menor, poné el nombre del adulto.</p>
           <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="60" required aria-describedby="a-nombre e-nombre">
           <p class="error" id="e-nombre"></p>
+          <p class="ayuda" id="a-nombre">Si la clase es para un menor, poné el nombre del adulto.</p>
         </div>
         <div class="campo">
           <label for="f-servicio">Servicio de interés</label>
@@ -923,13 +1053,15 @@ svg { display: block; max-width: 100%; }
           </select>
           <p class="error" id="e-servicio"></p>
         </div>
+        </div>
         <div class="campo">
           <label for="f-mensaje">Mensaje</label>
           <textarea id="f-mensaje" name="mensaje" maxlength="600" required aria-describedby="e-mensaje"></textarea>
           <p class="error" id="e-mensaje"></p>
         </div>
-        <button class="boton principal" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Continuar en WhatsApp</button>
-        <p class="nota" id="f-aviso" role="status">Esta página no guarda tus datos. El mensaje se envía recién cuando lo mandás desde WhatsApp.</p>
+        <button class="boton wa" type="submit"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Continuar en WhatsApp</button>
+        <p class="nota">Esta página no guarda tus datos. El mensaje se envía recién cuando lo mandás desde WhatsApp.</p>
+        <div id="f-aviso" role="status"></div>
       </form>
     </div>
   </section>
@@ -942,13 +1074,13 @@ svg { display: block; max-width: 100%; }
       <p>Clases online para toda Argentina</p>
     </div>
     <nav aria-label="Pie de página">
-      <a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#precios">Precios</a><a href="#cursos">Cursos</a><a href="#preguntas">Preguntas</a><a data-instagram>Instagram</a>
+      <a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#precios">Precios</a><a href="#cursos">Cursos</a><a href="#preguntas">Preguntas</a><a data-instagram href="https://www.instagram.com/TecnoAprendo/" target="_blank" rel="noopener">Instagram</a>
     </nav>
   </div>
 </footer>
 
 <!-- Botón de WhatsApp siempre visible en celulares -->
-<div class="barra-wa"><a class="boton wa" data-wa="diagnostico"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Escribime por WhatsApp</a></div>
+<div class="barra-wa"><a class="boton wa" data-wa="diagnostico" href="https://wa.me/5491173650650?text=Hola%2C%20Guadalupe.%20Quiero%20solicitar%20un%20diagn%C3%B3stico%20gratuito%20de%2020%20minutos." target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Escribime por WhatsApp</a></div>
 
 <script>
 "use strict";
@@ -1011,23 +1143,21 @@ function estaEnLanzamiento() {
 }
 
 function tablaDePrecios(filas, lanzamiento) {
-  const titulos = lanzamiento
-    ? '<th scope="col">Lanzamiento</th><th scope="col">Regular</th>'
-    : '<th scope="col">Precio</th>';
   const cuerpo = filas.map((f) =>
-    '<tr><th scope="row">' + escapar(f.modalidad) + "</th>" +
-    (lanzamiento
-      ? '<td class="fuerte">' + pesos(f.lanzamiento) + "</td><td>" + pesos(f.regular) + "</td>"
-      : '<td class="fuerte">' + pesos(f.regular) + "</td>") + "</tr>").join("");
-  return '<table><thead><tr><th scope="col">Modalidad</th>' + titulos + "</tr></thead><tbody>" + cuerpo + "</tbody></table>";
+    '<tr><th scope="row">' + escapar(f.modalidad) + "</th><td><b>" + pesos(lanzamiento ? f.lanzamiento : f.regular) + "</b>" +
+    (lanzamiento ? "Regular: " + pesos(f.regular) : "") + "</td></tr>").join("");
+  return '<table><thead class="solo-lector"><tr><th scope="col">Modalidad</th><th scope="col">' +
+    (lanzamiento ? "Precio de lanzamiento y precio regular" : "Precio") + "</th></tr></thead><tbody>" + cuerpo + "</tbody></table>";
 }
 
 function tarjetaDeCurso(c, lanzamiento) {
   const precio = lanzamiento
-    ? "<b>" + pesos(c.lanzamiento) + "</b>Precio de lanzamiento hasta el " + fechaCorta(CONFIG.finLanzamiento) + ".<br>Precio regular: " + pesos(c.regular)
+    ? "<b>" + pesos(c.lanzamiento) + "</b>Lanzamiento, hasta el " + fechaCorta(CONFIG.finLanzamiento) + "<br>Regular: " + pesos(c.regular)
     : "<b>" + pesos(c.regular) + "</b>por alumno";
   const enlace = enlaceWa(CONFIG.mensajes.cursos.replace("___", c.nombre));
-  return '<article class="curso"><h3>' + escapar(c.nombre) + "</h3><p>" + escapar(c.descripcion) + "</p>" +
+  const etiquetas = [c.nivel, "Online", "En grupo"].filter(Boolean).map((e) => "<li>" + escapar(e) + "</li>").join("");
+  return '<article class="curso">' + (c.dibujo ? '<svg aria-hidden="true"><use href="#d-' + escapar(c.dibujo) + '"/></svg>' : "") +
+    "<h3>" + escapar(c.nombre) + "</h3><p>" + escapar(c.descripcion) + '</p><ul class="etiquetas">' + etiquetas + "</ul>" +
     '<p class="encuentros"><span aria-hidden="true">' + "<i></i>".repeat(c.encuentros) + "</span>" + c.encuentros + " encuentros</p>" +
     '<p class="curso-precio">' + precio + "</p>" +
     '<a class="boton" target="_blank" rel="noopener" href="' + escapar(enlace) + '">' + icono("mensaje") +
@@ -1081,6 +1211,13 @@ function prepararMenu() {
   $$("main > section").forEach((s) => vigia.observe(s));
 }
 
+/* ===== SOMBRA DEL ENCABEZADO AL DESPLAZARSE ===== */
+function prepararEncabezado() {
+  const revisar = () => $(".encabezado").classList.toggle("despegado", scrollY > 8);
+  addEventListener("scroll", revisar, { passive: true });
+  revisar();
+}
+
 /* ===== APARICIÓN AL DESPLAZARSE ===== */
 function prepararApariciones() {
   if (sinMovimiento || !("IntersectionObserver" in window)) return;
@@ -1092,8 +1229,8 @@ function prepararApariciones() {
     });
   }, { rootMargin: "0px 0px -8%" });
   // Solo se esconde lo que todavía está más abajo de la pantalla
-  const tarjetas = innerWidth < 520 ? ".servicio" : "[data-aparece]";   // en celulares la galería se desliza de costado
-  $$(tarjetas + ", .rasgos li, .proceso, .retrato").forEach((el) => {
+  const tarjetas = innerWidth < 520 ? ".servicio, .club" : "[data-aparece], .curso";   // en celulares la galería se desliza de costado
+  $$(tarjetas + ", .rasgos li, .proceso, .retrato, .plan, .formulario, .seccion h2").forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add("por-aparecer");
     vigia.observe(el);
@@ -1121,7 +1258,8 @@ function prepararFormulario() {
     const url = enlaceWa("Hola, Guadalupe. Soy " + nombre + ". Quiero consultar por " + servicio + ".\n\n" + mensaje);
     const ventana = window.open(url, "_blank");
     if (ventana) ventana.opener = null; else location.href = url;   // si el navegador bloquea la pestaña nueva
-    $("#f-aviso").textContent = "Abrimos WhatsApp con tu consulta. Falta que toques Enviar en la conversación.";
+    $("#f-aviso").innerHTML = '<div class="confirmacion">' + icono("listo") + "<p><b>Tu consulta está lista en WhatsApp.</b> Falta que toques Enviar en la conversación. " +
+      '¿No se abrió? <a target="_blank" rel="noopener" href="' + escapar(url) + '">Abrir WhatsApp</a></p></div>';
   });
 }
 
@@ -1221,10 +1359,10 @@ function prepararLaboratorio() {
 }
 
 /* ===== INICIO ===== */
-$$(".preguntas summary").forEach((s) => s.insertAdjacentHTML("beforeend", icono("abajo")));
 completarDatos();
 mostrarPrecios();
 prepararMenu();
+prepararEncabezado();
 prepararFormulario();
 prepararLaboratorio();
 prepararApariciones();
